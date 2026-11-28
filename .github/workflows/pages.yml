@@ -5,17 +5,16 @@ on:
     branches: [main]
   workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: true
-
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+    concurrency:
+      group: github-pages-build
+      cancel-in-progress: true
+    outputs:
+      current: ${{ steps.freshness.outputs.current }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -28,20 +27,157 @@ jobs:
         run: |
           pip install -r requirements.txt
           python3 build.py
+          python3 scripts/verify_seo.py dist "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}" --canonical-base-url https://xiannow.top --expect-noindex
         env:
           SITE_BASE_PATH: /${{ github.event.repository.name }}
-          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+          SITE_ROBOTS: noindex,follow
+          SITE_URL: https://xiannow.top
+      - name: Confirm this commit is still main
+        id: freshness
+        run: |
+          latest_sha="$(git ls-remote origin refs/heads/main | awk '{print $1}')"
+          if [ "$latest_sha" = "$GITHUB_SHA" ]; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "current=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Skipping stale commit $GITHUB_SHA; main is $latest_sha"
+          fi
       - name: Upload Pages artifact
+        if: steps.freshness.outputs.current == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+
   deploy:
+    if: github.ref == 'refs/heads/main' && needs.build.outputs.current == 'true'
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: true
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     needs: build
     steps:
+      - name: Recheck latest main commit
+        id: freshness
+        run: |
+          latest_sha="$(git ls-remote "https://github.com/${GITHUB_REPOSITORY}.git" refs/heads/main | awk '{print $1}')"
+          if [ "$latest_sha" = "$GITHUB_SHA" ]; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "current=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Skipping stale commit $GITHUB_SHA; main is $latest_sha"
+          fi
       - name: Deploy to GitHub Pages
+        if: steps.freshness.outputs.current == 'true'
         id: deployment
         uses: actions/deploy-pages@v4
+
+  build-cn:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+    concurrency:
+      group: xiannow-top-build
+      cancel-in-progress: true
+    outputs:
+      current: ${{ steps.freshness.outputs.current }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Build static website for xiannow.top
+        run: |
+          pip install -r requirements.txt
+          python3 build.py
+          python3 scripts/verify_seo.py dist https://xiannow.top
+        env:
+          SITE_BASE_PATH: ''
+          SITE_URL: https://xiannow.top
+      - name: Confirm this commit is still main
+        id: freshness
+        run: |
+          latest_sha="$(git ls-remote origin refs/heads/main | awk '{print $1}')"
+          if [ "$latest_sha" = "$GITHUB_SHA" ]; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "current=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Skipping stale commit $GITHUB_SHA; main is $latest_sha"
+          fi
+      - name: Upload xiannow.top artifact
+        if: steps.freshness.outputs.current == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: xiannow-site-${{ github.sha }}
+          path: |
+            dist
+            scripts/cn-mirror-exclude.txt
+          if-no-files-found: error
+          retention-days: 1
+
+  # Publish the complete bilingual site to the primary domain in Aliyun Shanghai.
+  # The production SSH key is only exposed here; dependency installation happens in build-cn.
+  deploy-cn:
+    if: github.ref == 'refs/heads/main' && needs.build-cn.outputs.current == 'true'
+    permissions:
+      actions: read
+      contents: read
+    concurrency:
+      group: xiannow-top-production
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    needs: build-cn
+    steps:
+      - name: Download verified xiannow.top artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: xiannow-site-${{ github.sha }}
+      - name: Recheck latest main commit
+        id: freshness
+        run: |
+          latest_sha="$(git ls-remote "https://github.com/${GITHUB_REPOSITORY}.git" refs/heads/main | awk '{print $1}')"
+          if [ "$latest_sha" = "$GITHUB_SHA" ]; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "current=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Skipping stale commit $GITHUB_SHA; main is $latest_sha"
+          fi
+      - name: Validate xiannow.top deployment secrets
+        if: steps.freshness.outputs.current == 'true'
+        env:
+          DEPLOY_HOST: ${{ secrets.CN_DEPLOY_HOST }}
+          DEPLOY_KEY: ${{ secrets.CN_DEPLOY_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.CN_DEPLOY_KNOWN_HOSTS }}
+        run: |
+          if [ -z "$DEPLOY_HOST" ] || [ -z "$DEPLOY_KEY" ] || [ -z "$DEPLOY_KNOWN_HOSTS" ]; then
+            echo "::error::CN_DEPLOY_HOST, CN_DEPLOY_KEY and CN_DEPLOY_KNOWN_HOSTS are all required"
+            exit 1
+          fi
+      - name: Upload complete site to xiannow.top
+        if: steps.freshness.outputs.current == 'true'
+        env:
+          DEPLOY_HOST: ${{ secrets.CN_DEPLOY_HOST }}
+          DEPLOY_KEY: ${{ secrets.CN_DEPLOY_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.CN_DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/cn_deploy && chmod 600 ~/.ssh/cn_deploy
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          rsync -rlt --delay-updates --delete-delay --timeout=600 \
+            --exclude-from=scripts/cn-mirror-exclude.txt \
+            -e "ssh -i ~/.ssh/cn_deploy -o StrictHostKeyChecking=yes" \
+            dist/ "xiannow-deploy@$DEPLOY_HOST:/var/www/xiannow/"
+      - name: Verify public primary-domain files
+        if: steps.freshness.outputs.current == 'true'
+        run: |
+          curl --fail --silent --show-error --retry 4 --retry-all-errors --retry-delay 5 https://xiannow.top/robots.txt | grep -F 'Sitemap: https://xiannow.top/sitemap.xml'
+          curl --fail --silent --show-error --retry 4 --retry-all-errors --retry-delay 5 https://xiannow.top/sitemap.xml | grep -F '<loc>https://xiannow.top/zh/</loc>'
+          curl --fail --silent --show-error --retry 4 --retry-all-errors --retry-delay 5 https://xiannow.top/en/ | grep -F '<html lang="en">'

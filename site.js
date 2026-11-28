@@ -93,47 +93,31 @@ if (grid) {
   const filterButtons = [...document.querySelectorAll('[data-filter]')];
   const moreButton = document.querySelector('#show-all');
   const countLabel = document.querySelector('#gallery-count');
-  const chineseCategoryKeys = { '日常': 'daily', '心情': 'mood', '档案': 'profile', '故事': 'story' };
-  let allFrames = [];
+  const allCards = [...grid.querySelectorAll('.frame-card')];
   let currentFilter = 'all';
   let showAll = false;
   const initialCount = 8;
 
-  const categoryKey = (item) => isEnglish ? item.category : chineseCategoryKeys[item.category];
-
-  const drawCards = () => {
-    const filtered = currentFilter === 'all' ? allFrames : allFrames.filter((item) => categoryKey(item) === currentFilter);
-    const visible = showAll || currentFilter !== 'all' ? filtered : filtered.slice(0, initialCount);
-    grid.querySelectorAll('img[data-src]').forEach((image) => lazyImageObserver?.unobserve(image));
-    grid.innerHTML = visible.map((item, index) => {
-      const category = messages.categories[categoryKey(item)];
-      return `
-      <article class="frame-card" data-category="${categoryKey(item)}" style="animation-delay:${Math.min(index * 35, 280)}ms">
-        <a href="https://apps.apple.com/cn/app/%E8%8B%8B%E5%9C%A8/id6814311061" target="_blank" rel="noreferrer" aria-label="${messages.cardLabel(item.name)}">
-          <div class="frame-card-image"><img data-src="${item.image}" alt="${messages.cardAlt(item.name, item.description)}" loading="lazy" decoding="async"><span class="card-category">${category}</span></div>
-          <div class="frame-meta"><div><h3>${item.name}</h3><p>${item.description}</p></div><span class="card-arrow" aria-hidden="true">↗</span></div>
-        </a>
-      </article>`;
-    }).join('');
-    observeDeferredImages(grid);
+  const updateCards = () => {
+    const filtered = currentFilter === 'all'
+      ? allCards
+      : allCards.filter((card) => card.dataset.category === currentFilter);
+    const visibleLimit = showAll || currentFilter !== 'all' ? filtered.length : initialCount;
+    const visibleCards = new Set(filtered.slice(0, visibleLimit));
+    allCards.forEach((card) => {
+      const visible = visibleCards.has(card);
+      card.hidden = !visible;
+      if (visible) observeDeferredImages(card);
+      else card.querySelectorAll('img[data-src]').forEach((image) => lazyImageObserver?.unobserve(image));
+    });
     const selectedCategory = messages.categories[currentFilter];
     countLabel.textContent = currentFilter === 'all'
-      ? messages.countAll(visible.length, allFrames.length)
+      ? messages.countAll(visibleCards.size, allCards.length)
       : messages.countCategory(selectedCategory, filtered.length);
     moreButton.hidden = currentFilter !== 'all' || filtered.length <= initialCount;
     moreButton.setAttribute('aria-expanded', String(showAll));
-    moreButton.innerHTML = showAll ? messages.collapse : messages.expand(allFrames.length);
-    grid.setAttribute('aria-busy', 'false');
+    moreButton.innerHTML = showAll ? messages.collapse : messages.expand(allCards.length);
   };
-
-  fetch(isEnglish ? '/assets/templates.en.json' : '/assets/templates.json')
-    .then((response) => { if (!response.ok) throw new Error('gallery'); return response.json(); })
-    .then((items) => { allFrames = items; drawCards(); })
-    .catch(() => {
-      grid.setAttribute('aria-busy', 'false');
-      grid.innerHTML = `<p class="gallery-error">${messages.galleryError}</p>`;
-      countLabel.textContent = messages.galleryUnavailable;
-    });
 
   filterButtons.forEach((button) => button.addEventListener('click', () => {
     currentFilter = button.dataset.filter;
@@ -143,9 +127,10 @@ if (grid) {
       item.classList.toggle('is-active', active);
       item.setAttribute('aria-pressed', String(active));
     });
-    if (allFrames.length) drawCards();
+    updateCards();
   }));
-  moreButton.addEventListener('click', () => { showAll = !showAll; drawCards(); });
+  moreButton.addEventListener('click', () => { showAll = !showAll; updateCards(); });
+  updateCards();
 }
 
 document.querySelectorAll('a[href^="#"]').forEach((link) => {

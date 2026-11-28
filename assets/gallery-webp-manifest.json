@@ -1,0 +1,260 @@
+{
+  "quality": 88,
+  "method": 6,
+  "exact_alpha": true,
+  "encoder": "Pillow 11.2.1",
+  "assets": [
+    {
+      "source": "assets/templates/404心动故障.png",
+      "source_sha256": "093ec9dddca65c7ac712cd0405a10e457ef351e555d2de498a7638564f9be741",
+      "output": "assets/templates/404心动故障.webp",
+      "output_sha256": "3bd487052341685ae736c9e791127dda056b1c32a8b3be896a4ae26e30d218c8"
+    },
+    {
+      "source": "assets/templates/SSR解锁时刻.png",
+      "source_sha256": "e169012dac8e9afc5f03ad27e334ad67a65a64528107ffe60042c5f2fe6ba036",
+      "output": "assets/templates/SSR解锁时刻.webp",
+      "output_sha256": "6bddce5bef10e42bcc979e39e1888df137c9b67bd6550c74f3f055f8ba41f6cc"
+    },
+    {
+      "source": "assets/templates/今日头版.png",
+      "source_sha256": "d10f383b4974d69bc77645f9a0c16033af7aaca95aa09497bac0ba15ff71825d",
+      "output": "assets/templates/今日头版.webp",
+      "output_sha256": "7c75195a011b38d1446baaac1ea6960953a7ea9057e1ee9a4defce8e4e6d841f"
+    },
+    {
+      "source": "assets/templates/低电量日记.png",
+      "source_sha256": "8263ad607cdb79d037c9c3d41d4b00ea26b2533f25b461e6d61dd082a5bce04a",
+      "output": "assets/templates/低电量日记.webp",
+      "output_sha256": "1b0e19fe22a1f9b3b4be03e819f3fcf7a263d784ff09d8ac665f79fab7504d1f"
+    },
+    {
+      "source": "assets/templates/写给未来.png",
+      "source_sha256": "4d0e0e4e70bdcb5e2792fa79ec4a06d76ab27befbc1a4920f17a3e9360f36b0e",
+      "output": "assets/templates/写给未来.webp",
+      "output_sha256": "f0b9d82846ce2abf7888de6cc5e1afb32c47a5787fad9953e25b07667e9e1c8b"
+    },
+    {
+      "source": "assets/templates/复古电视.png",
+      "source_sha256": "f1b6adca72f2d283eba4ceb0e795c8ade9caea81cdfd33b219c0114c96ed1c9f",
+      "output": "assets/templates/复古电视.webp",
+      "output_sha256": "855e12605cfd82dd2771108a87d188340cdc0b8a34a97d0fd10fe123d8141840"
+    },
+    {
+      "source": "assets/templates/并肩时光.png",
+      "source_sha256": "d11be3798a8ca7d70b694c6780807578823691e7e5b958eeed389f313fa10abd",
+      "output": "assets/templates/并肩时光.webp",
+      "output_sha256": "c6d8cb5a6cf73fea8d59a381c556d49c5e7f93e738a1bcc1c6eaf7435342fa3b"
+    },
+    {
+      "source": "assets/templates/录像日记.png",
+      "source_sha256": "dbccc56d831281425455918791cb5e6ba964a90506116b9cba0aedcf21b14dc5",
+      "output": "assets/templates/录像日记.webp",
+      "output_sha256": "5cc4a041807e166d02a434017dfb1a412e7d5b355fdbe43e2678e20b6cbbcbeb"
+    },
+    {
+      "source": "assets/templates/心动主场.png",
+      "source_sha256": "eb3f29a927c49a6ea3f13e0cb4394834a0bff7842847e689cbde9b17ac22be23",
+      "output": "assets/templates/心动主场.webp",
+      "output_sha256": "1f7e5aff6d69d823bdf7da2bfb02e719542396d5ba73ce916429580d62bd3a7f"
+    },
+    {
+      "source": "assets/templates/心动游戏机.png",
+      "source_sha256": "e982a8d5829d5321c7e91dd87ac2f50637d5f46b59dd4625d5fdbfa6cf235abf",
+      "output": "assets/templates/心动游戏机.webp",
+      "output_sha256": "fd8bdfd9746803190687c6de7369cae09e053c0d42786ae2f385a3f40691f5ab"
+    },
+    {
+      "source": "assets/templates/慢慢生活.png",
+      "source_sha256": "72bde578d959dee65565da6f9263516a0e67bb60587a46fa2253e3c2f1ef20d5",
+      "output": "assets/templates/慢慢生活.webp",
+      "output_sha256": "c1ce43e2efb59c3bf55fe10ef242a45a72323bf6987b6c01d65fe31b5b3807b3"
+    },
+    {
+      "source": "assets/templates/我们的今天.png",
+      "source_sha256": "ca9832ca00e580f0edca56840a5661c5c3eac639c8bb4287bb85cf414115d367",
+      "output": "assets/templates/我们的今天.webp",
+      "output_sha256": "5d769deb0fce845d95ca70391112303085b7b27c99f7fd9145dc050ee14c7d9a"
+    },
+    {
+      "source": "assets/templates/掌心世界.png",
+      "source_sha256": "af6bffa42bdd28479262f3c731b7c89bd41335427510c7d740f5cc8377c0b9e7",
+      "output": "assets/templates/掌心世界.webp",
+      "output_sha256": "f5b3f3532155d5228d8701c49b2009d8d4ad82f21563f5c6894193ea0174ac2d"
+    },
+    {
+      "source": "assets/templates/旅途章节.png",
+      "source_sha256": "d52c34d37c36fb8d9b3e16af89909f63d655a85df3b70aa103a76587d9b09084",
+      "output": "assets/templates/旅途章节.webp",
+      "output_sha256": "8403b4c798217a6144077bfe2427676f27d679548cd8678a720d0f7117b1ec2d"
+    },
+    {
+      "source": "assets/templates/星光抵达.png",
+      "source_sha256": "bf453a695148b664a74189b3729aec4fa6022358c6ebb5446418ee817b2bc396",
+      "output": "assets/templates/星光抵达.webp",
+      "output_sha256": "74442565bd5c2f1d7489922b14eab1f1505bf1bad620efcc5f9f41311f37ddd0"
+    },
+    {
+      "source": "assets/templates/柔软模式.png",
+      "source_sha256": "14f339e190521890485ff873f2498a9c1f7b9538e18ac7bde900eda101f6ff25",
+      "output": "assets/templates/柔软模式.webp",
+      "output_sha256": "faba2fdaa3c4df74c9f2c60dbf91fed736151e62de76c07255c89a12fe595681"
+    },
+    {
+      "source": "assets/templates/片尾时光.png",
+      "source_sha256": "a001346771370f5930af27da694b1ea69ac41f9fac38ba200caa8c6bc4e90b46",
+      "output": "assets/templates/片尾时光.webp",
+      "output_sha256": "6e89e75226d8c8fd4405953bc3ca0da396025949238131ea56f9ed74ee54b050"
+    },
+    {
+      "source": "assets/templates/特工档案.png",
+      "source_sha256": "fe4a7ac6bc4ddce8b6ab9e0311b238baa14f9a8aaa495437670856e4628a367b",
+      "output": "assets/templates/特工档案.webp",
+      "output_sha256": "5cc48dd9c33c2669767541dcc8e910890822dfefda5faec31b61b0e1fcc43090"
+    },
+    {
+      "source": "assets/templates/甜心冰箱.png",
+      "source_sha256": "68f61cf7dea99c6da7f049f3a7416e91cec54a8e11dc3815e2dbebaf9d7c6fb7",
+      "output": "assets/templates/甜心冰箱.webp",
+      "output_sha256": "07abc71fb39faf118c2f959b795cba0fac685846b6aa043d1545a33e7b91e1e0"
+    },
+    {
+      "source": "assets/templates/私藏档案.png",
+      "source_sha256": "1d9a797b80134c6746c29bf18a9dd7ec8a01701dcd0587254bfa4a793ef4673b",
+      "output": "assets/templates/私藏档案.webp",
+      "output_sha256": "3615023a62a3fc0f1a02821a8d26a485f8d6b246e52a1963bb6b1cd26f60282b"
+    },
+    {
+      "source": "assets/templates/练习生档案.png",
+      "source_sha256": "0f3544db7a8db7ccc1476693fe127aae899ded357794c790dfe3c50a0b5359a1",
+      "output": "assets/templates/练习生档案.webp",
+      "output_sha256": "78dbe1f58065862738f2f1b53420fad56ad0cfadef2d3736552cd4099a2638a4"
+    },
+    {
+      "source": "assets/templates/羊毛毡相纸.png",
+      "source_sha256": "c50a522340fa93c0dab7e7b010c9069d564d86ffb9b740bff0f58b6c40cf0676",
+      "output": "assets/templates/羊毛毡相纸.webp",
+      "output_sha256": "b541eef4b84cc285f5f582259ad9a42f569fcfeda8669279aebc8b4e3a3c6b24"
+    },
+    {
+      "source": "assets/templates/蓝调时分.png",
+      "source_sha256": "440c17edeb5423584d3ff3382e9cdfb6b973fb6bf433f9d15090107c3a764005",
+      "output": "assets/templates/蓝调时分.webp",
+      "output_sha256": "c1d8aa5882bd5c278e69a2fee037aeb7b252462bbb6a09ea6f5dc816f9bd4057"
+    },
+    {
+      "source": "assets/templates/车窗时光.png",
+      "source_sha256": "6e94c459735902f8c3760f74ede42d26a786c2dbc059949bc4fa2f9be52f47f9",
+      "output": "assets/templates/车窗时光.webp",
+      "output_sha256": "fcdefefc6ec877eee8d8bfc9bb4d5bb45ec9b9bcdcda9e9ad45598783d22bacd"
+    },
+    {
+      "source": "assets/templates/转学生档案.png",
+      "source_sha256": "dc9467896f13b00603b049d18519162863e0a35f059a887c56e7bfee4b1ed1bc",
+      "output": "assets/templates/转学生档案.webp",
+      "output_sha256": "79db3c15a126fa6b7eb32c7659707c2930409548508671280c09669f9acd7f9c"
+    },
+    {
+      "source": "assets/templates/门缝窥见.png",
+      "source_sha256": "f91d7eb22869a0cbf558c889dfca570bb9c3a5f8481af0aa448e5a7763f28ccc",
+      "output": "assets/templates/门缝窥见.webp",
+      "output_sha256": "d4a6fb499347417c94f1160dc0a63ef52986f31f59c0fa828274d934263fd151"
+    },
+    {
+      "source": "assets/templates/闪亮包装.png",
+      "source_sha256": "22618c7e762cd878b6230d7ed131a5f9dcc13b8d0423d12a052cfcfb91d95c87",
+      "output": "assets/templates/闪亮包装.webp",
+      "output_sha256": "c8449c2a8196f54f342f605f1c183ec99c592fa7c3a5a759f73991cf66328dd8"
+    },
+    {
+      "source": "assets/templates/闺蜜咖啡.png",
+      "source_sha256": "1c697ebe9e4891c60ca21e5872ba222e53e3d16e16c3c75083f7cce38e02106f",
+      "output": "assets/templates/闺蜜咖啡.webp",
+      "output_sha256": "d043e88d10061d57bba130981ed5d6f1609374304efbb3aa12b4f89e672edc4d"
+    },
+    {
+      "source": "assets/templates/黑卡会员.png",
+      "source_sha256": "67a9941b60699508f7cd41cc47e903fb149365e3e2972727d21ae30153aa9299",
+      "output": "assets/templates/黑卡会员.webp",
+      "output_sha256": "2209838b2e999cc204d1f4fb9d3a66cb6564b2f8026ef2f039bd4efe0ee87aad"
+    },
+    {
+      "source": "assets/scenes/sea-at-sunset.png",
+      "source_sha256": "bed860eb96be8094514421a9b8caac1e1220962bed43a7ea4429d436b148b202",
+      "output": "assets/scenes/sea-at-sunset.webp",
+      "output_sha256": "ac6906fcf3b33a7bfacaf721552ae5fad5444643e252fbed509efb639b3af536"
+    },
+    {
+      "source": "assets/scenes/今日份.png",
+      "source_sha256": "cfb2d6b9b452b2b8e6ca18350af73b31db9ac218db7a69341adeff5fbec6fd2a",
+      "output": "assets/scenes/今日份.webp",
+      "output_sha256": "92b873c45a0ea26ab7b1c2eaddf934f2d2de9e1ef092069ff2a17d5fd4d9f72f"
+    },
+    {
+      "source": "assets/scenes/城市.png",
+      "source_sha256": "e424fa42cb8295c46d1501be4e6cb644842d4d7c4c6ca08e0b5298364358d680",
+      "output": "assets/scenes/城市.webp",
+      "output_sha256": "064da892819325a009d4ed2e69ff6f104275f21aa5b5d1dec5a751cc2850aeb7"
+    },
+    {
+      "source": "assets/scenes/夜行.png",
+      "source_sha256": "80b775a3804db99bc25d3db16da361185c963ec91c60b8522842528e5386366e",
+      "output": "assets/scenes/夜行.webp",
+      "output_sha256": "4a5cc3fec890e63a037aca3639872b96b03e55c22c1ed37f4b9821d8831ea9c1"
+    },
+    {
+      "source": "assets/scenes/天光.png",
+      "source_sha256": "efd36bc046036b172ed7a41a357d3c8733b2417b9a7834c1176ad0c6a4fb994c",
+      "output": "assets/scenes/天光.webp",
+      "output_sha256": "3a4097a9203d02ed9123391b6448bc1bed60e60c85072ce6196c41232c152dbc"
+    },
+    {
+      "source": "assets/scenes/小苋日记.png",
+      "source_sha256": "3a6103432dcc9a961c01e138f603d4a9607445d9307c9be8aaceadaa53c6bacc",
+      "output": "assets/scenes/小苋日记.webp",
+      "output_sha256": "63c8215c3309e9df463f3fd0f85141ea648f8d0d1140af87b3d7714ef4db93f9"
+    },
+    {
+      "source": "assets/scenes/朋友.png",
+      "source_sha256": "8ce6bb4e9aeff99ad25f11f13d49bf605c63bced1be41a11dda0f2541d0559b9",
+      "output": "assets/scenes/朋友.webp",
+      "output_sha256": "9449fefb644533eea4ea7a426bb71830960acfc7578a6a9547da3e6991560499"
+    },
+    {
+      "source": "assets/scenes/树林.png",
+      "source_sha256": "701d807b0b1766157f55b81473b5955a1749b8a58cefe1f74ae263db69182aad",
+      "output": "assets/scenes/树林.webp",
+      "output_sha256": "8747e7b4f00e0e1b36693bfae18c04b9aa65f5494a3447d065203941e1f74f3b"
+    },
+    {
+      "source": "assets/scenes/海浪.png",
+      "source_sha256": "c5f61e1396a1f768e244a8be0e9d09fa2d7f032ca47d555be75e29f5252dbb84",
+      "output": "assets/scenes/海浪.webp",
+      "output_sha256": "b04cfe17e01bc9a44d0042cb57b6814045ebd3cb6877d4ecbb4304aff486f084"
+    },
+    {
+      "source": "assets/scenes/海边人像.png",
+      "source_sha256": "8ea33967d08182310f94ef81cad3b022a2766d4f5339e1845a7801d6ea6ae0c0",
+      "output": "assets/scenes/海边人像.webp",
+      "output_sha256": "0634fb46d018a594700f787a9b9e143d10b7454dedcc1e66eb46a4e074ed5a0d"
+    },
+    {
+      "source": "assets/scenes/窗口.png",
+      "source_sha256": "719d90b7c8de625833881989292d0fb4b3099957aa1b36f973e98b7021adce7d",
+      "output": "assets/scenes/窗口.webp",
+      "output_sha256": "9cc8a8e5a694bc93658d798694d2a61c950ec9cb5fc116fdd11ceaf2a8fdaddd"
+    },
+    {
+      "source": "assets/scenes/雨天.png",
+      "source_sha256": "adf261f8599d42aeaaecf0b8091fe6da7943929177a25791b62b7a298d993c09",
+      "output": "assets/scenes/雨天.webp",
+      "output_sha256": "e3bb2d48445a8a444388fb4341348a58d936b235a85d7d325104fda26c9abddf"
+    },
+    {
+      "source": "assets/scenes/黄昏.png",
+      "source_sha256": "af7e39fb2484ff54c4ba9dc20f37e0c4843eab66791a8dabed230bf3fb7995dd",
+      "output": "assets/scenes/黄昏.webp",
+      "output_sha256": "a74340585669195b0e2ddd0ec9c656b113daca6303b875198065410bae8e8677"
+    }
+  ]
+}

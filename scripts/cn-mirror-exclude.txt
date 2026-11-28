@@ -1,0 +1,3 @@
+# Build output already omits archival PNG sources. Keep this list limited to
+# operating-system metadata so every canonical and hreflang target is deployed.
+.DS_Store

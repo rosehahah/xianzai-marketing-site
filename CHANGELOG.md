@@ -1,5 +1,19 @@
 # 官网版本记录
 
+## 2026-11-28 — 整站 SEO、双语部署与图库减重
+
+- 中英文首页标题与说明对齐“iPhone 创意相机、相框模板、实时预览”等真实搜索意图，并保留苋在品牌表达。
+- 为首页补充绝对 canonical、双向 `hreflang`、Open Graph、Twitter Card、`WebSite`、`SoftwareApplication` / `MobileApplication` 和可见 FAQ 对应的结构化数据。
+- 根语言页、法律页和“现场活动拍摄”页面统一补齐绝对 canonical、语言 alternate 与社交分享元数据；sitemap 同步输出 reciprocal hreflang。
+- 29 款片方由构建阶段预渲染到 HTML，JavaScript 只做筛选和展开；法律正文移除重复 H1。
+- 29 张片方 PNG 生成质量 88 的 WebP，约 58.5 MB 降至约 5.4 MB；13 张场景图同步转换，保留 PNG 母版但不重复发布。
+- 增加标准库 SEO 验收脚本，覆盖 19 个生成 HTML、11 个 sitemap URL、内部链接、结构化数据和双语关系；GitHub Pages 与 `xiannow.top` 构建都必须通过。
+- 主域部署改为上传完整双语站，不再排除英文和活动支持页；缺少部署 Secrets 时明确失败，上传后从公网复核 robots、sitemap 和英文页面。
+- 发布仅允许 `main`，部署前二次核对远端最新提交；主域构建产物与生产 SSH 密钥分属不同 job，避免旧提交回滚或构建依赖接触部署凭据。
+- GitHub Pages 保留公开镜像，但全站设为 `noindex,follow`，canonical、`hreflang`、sitemap 和社交 URL 统一归到 `xiannow.top`，避免重复内容分散主域信号。
+
+本地验证：`xiannow.top` 根域构建和 GitHub Pages 子路径构建均通过 SEO 验收。线上发布状态以对应 Actions 结果和主域公网复核为准。
+
 ## 2026-10-16 — 现场活动拍摄支持与隐私页
 
 - 为独立产品“现场活动拍摄”新增中文及英文支持、隐私四个静态路由，保留苋在现有页面。
