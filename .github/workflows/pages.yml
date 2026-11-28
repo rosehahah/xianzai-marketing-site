@@ -35,7 +35,12 @@ jobs:
       - name: Confirm this commit is still main
         id: freshness
         run: |
+          set -euo pipefail
           latest_sha="$(git ls-remote origin refs/heads/main | awk '{print $1}')"
+          [[ "$latest_sha" =~ ^[0-9a-f]{40}$ ]] || {
+            echo "::error::Could not resolve the current main SHA"
+            exit 1
+          }
           if [ "$latest_sha" = "$GITHUB_SHA" ]; then
             echo "current=true" >> "$GITHUB_OUTPUT"
           else
@@ -65,7 +70,12 @@ jobs:
       - name: Recheck latest main commit
         id: freshness
         run: |
+          set -euo pipefail
           latest_sha="$(git ls-remote "https://github.com/${GITHUB_REPOSITORY}.git" refs/heads/main | awk '{print $1}')"
+          [[ "$latest_sha" =~ ^[0-9a-f]{40}$ ]] || {
+            echo "::error::Could not resolve the current main SHA"
+            exit 1
+          }
           if [ "$latest_sha" = "$GITHUB_SHA" ]; then
             echo "current=true" >> "$GITHUB_OUTPUT"
           else
@@ -105,7 +115,12 @@ jobs:
       - name: Confirm this commit is still main
         id: freshness
         run: |
+          set -euo pipefail
           latest_sha="$(git ls-remote origin refs/heads/main | awk '{print $1}')"
+          [[ "$latest_sha" =~ ^[0-9a-f]{40}$ ]] || {
+            echo "::error::Could not resolve the current main SHA"
+            exit 1
+          }
           if [ "$latest_sha" = "$GITHUB_SHA" ]; then
             echo "current=true" >> "$GITHUB_OUTPUT"
           else
@@ -143,7 +158,12 @@ jobs:
       - name: Recheck latest main commit
         id: freshness
         run: |
+          set -euo pipefail
           latest_sha="$(git ls-remote "https://github.com/${GITHUB_REPOSITORY}.git" refs/heads/main | awk '{print $1}')"
+          [[ "$latest_sha" =~ ^[0-9a-f]{40}$ ]] || {
+            echo "::error::Could not resolve the current main SHA"
+            exit 1
+          }
           if [ "$latest_sha" = "$GITHUB_SHA" ]; then
             echo "current=true" >> "$GITHUB_OUTPUT"
           else
