@@ -408,7 +408,8 @@ def verify_sitemap(
         errors.append(f"{sitemap_path}: contains duplicate URL locations")
 
     pages_by_path = {page.path.resolve(): page for page in pages}
-    expected_canonical_urls = set(canonical_pages(pages, dist, canonical_base_url))
+    externally_managed_urls = {canonical_base_url + "/company/"}
+    expected_canonical_urls = set(canonical_pages(pages, dist, canonical_base_url)) | externally_managed_urls
     if set(locations) != expected_canonical_urls:
         missing = sorted(expected_canonical_urls - set(locations))
         extra = sorted(set(locations) - expected_canonical_urls)
@@ -420,6 +421,10 @@ def verify_sitemap(
         parsed = urlparse(location)
         if parsed.scheme != "https" or not parsed.netloc:
             errors.append(f"{sitemap_path}: location is not absolute HTTPS: {location}")
+            continue
+        if location in externally_managed_urls:
+            if sitemap_alternates.get(location):
+                errors.append(f"{sitemap_path}: externally managed URL must not declare local hreflang links: {location}")
             continue
         target = target_file(location, dist, canonical_base_url)
         if target is None or not target.is_file():

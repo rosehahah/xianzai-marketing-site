@@ -430,6 +430,9 @@ if SITE_URL:
         )
         for route in routes:
             entries.append(f'<url><loc>{html.escape(public_url(route))}</loc>{alternate_links}</url>')
+    # The corporate website is deployed independently under /company/ and is
+    # intentionally excluded from this product-site mirror.
+    entries.append(f'<url><loc>{html.escape(public_url("/company/"))}</loc></url>')
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>'
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
                'xmlns:xhtml="http://www.w3.org/1999/xhtml">'
