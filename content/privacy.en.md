@@ -1,7 +1,7 @@
 # XianNow Privacy Policy
 
-**Last updated: October 9, 2026**\
-**Effective: October 9, 2026**
+**Last updated: December 6, 2026**\
+**Effective: December 6, 2026**
 
 Welcome to XianNow (苋在, the “App,” “XianNow,” or “we”). We value your personal information and privacy. This Policy explains what information is processed when you use XianNow, why it is processed, how it is protected, and how you can exercise your rights. Please read it before using the App. You must accept the Terms and this Policy before using the App. If you do not agree, stop using the App. Except where the law permits otherwise, we will not process relevant personal information before obtaining any authorization that is required.
 
@@ -77,11 +77,21 @@ Turning off notifications in the app cancels pending local reminders. Once your 
 
 **Retention and deletion.** The on-device queue of push events awaiting synchronization holds at most 256 entries. When synchronization is attempted, entries older than 30 days are discarded; this does not mean that server records are automatically deleted after 30 days. The push service currently has no fixed automatic expiry or cleanup mechanism. We retain registration, delivery, event and gift records for as long as needed to provide notifications, manage frequency, verify gifts, prevent duplicate grants and handle related disputes. Turning off notifications or uninstalling the app does not automatically delete these records. For access, deletion or withdrawal requests, contact the email address in this Policy. After verifying the request and the relevant installation, we handle deletion or de-identification under applicable law and explain any information that must still be retained for legal requirements or necessary verification.
 
+### 1.8 Film Gifts by Support Code
+
+When you voluntarily open “Film gifts” in the App after accepting this Policy, your device creates a random support code and a separate authentication credential and registers with Supabase. The server stores the support code, a SHA-256 digest of the credential, the runtime environment, App version and build number, and registration and latest synchronization times. The credential remains in the device Keychain and is not shown to operators. The support code verifies this device; it is not an Apple account or a real-world identity and does not merge balances across devices.
+
+After you choose to share your support code with us, authorized operators can register a specified number of gift shots for that code. Server records include a gift request identifier, quantity, creation and credit-confirmation times, the operator and necessary internal notes. These records support delivery, duplicate prevention and customer support. When the App launches online, returns to the foreground or opens “Film gifts,” it checks pending gifts and confirms receipt after saving them to the local film ledger. A gift registered on the server is not yet a confirmed device credit; offline devices wait for a later synchronization.
+
+This feature requires no account or login. You do not need to enable or disable notifications, and this flow does not proactively send system notifications through APNs. It does not upload photos, creative content, your Apple account or your full film balance. Existing Umeng analytics record actions such as opening the sheet, copying, synchronization outcomes and gift quantities. Support codes and authentication credentials are not included in analytics events.
+
+Registration and gift records currently have no fixed automatic expiry or cleanup mechanism. We retain them for as long as needed for delivery, duplicate prevention and related disputes. Disabling notifications or uninstalling the App does not automatically delete server records. For access, deletion or withdrawal requests concerning this feature, contact the email in this Policy with your support code. We verify the request, process it and explain any necessary retention. Deleting server records cannot reverse shots already used. Local content and balances remain subject to this Policy’s on-device storage provisions.
+
 ## 2. How We Use, Store, and Protect Information
 
 1. We process only the information needed for the purposes described in this Policy: shooting, creating, saving, weather, purchase fulfillment, analytics, notifications, XianNow’s own campaigns, and secure operation. We do not sell personal information.
 2. Creative files, photos, and most settings are stored on your device. Uninstalling the App, clearing App data, damage to the device, or changing devices may make local data unrecoverable. You manage anything saved to the system photo library through iOS Photos. Weather cache and local settings can be cleared with the App's data.
-3. Supabase provides the online official template service and the private push service described in Section 1.7, Umeng provides mobile analytics, RevenueCat validates purchase orders, and Apple processes data through StoreKit, WeatherKit, and system photo services under its own rules. Each provider processes necessary information under its privacy terms and service agreement. The relevant recipient and purpose are described above.
+3. Supabase provides the online official template service, the private push service described in Section 1.7, and the support-code film gift service described in Section 1.8, Umeng provides mobile analytics, RevenueCat validates purchase orders, and Apple processes data through StoreKit, WeatherKit, and system photo services under its own rules. Each provider processes necessary information under its privacy terms and service agreement. The relevant recipient and purpose are described above.
 4. We use reasonable technical and administrative safeguards, restrict access, and minimize unnecessary collection. No internet transmission or electronic storage is absolutely secure. If a security incident legally requires notice, we will respond as required by law.
 
 ## 3. Sharing, Transfer, and Public Disclosure
@@ -93,7 +103,8 @@ We do not provide personal information to third parties except:
 3. after you accept this Policy, to provide Umeng with the device, session, and usage-event information described in Section 1.5;
 4. to provide RevenueCat with the transaction and necessary service information returned by StoreKit in order to validate and fulfill a film-roll purchase you initiate;
 5. after you allow notifications, to provide Supabase with installation registration, reservation, event and verification information, and Apple APNs with delivery information, for the reminders and campaigns described in Section 1.7;
-6. where required by applicable law or by a lawful request from a judicial or administrative authority, or where necessary to protect you, other users, the public, or our lawful rights and interests.
+6. when you voluntarily use “Film gifts,” to provide Supabase with the registration, synchronization and gift verification information described in Section 1.8;
+7. where required by applicable law or by a lawful request from a judicial or administrative authority, or where necessary to protect you, other users, the public, or our lawful rights and interests.
 
 We do not publish your photos or creative content, sell or rent it, or use it to train artificial-intelligence models. If the service architecture or data recipient changes materially, we will update this Policy and obtain any authorization required by law.
 
@@ -101,7 +112,7 @@ We do not publish your photos or creative content, sell or rent it, or use it to
 
 To the extent provided by applicable law, you may request access to, correction of, or deletion of personal information; withdraw consent; restrict processing; or object to processing by contacting us below. We will verify and respond to a request within the period required by law. Because this version has no XianNow account system, photos, templates, filters, shooting history, and the film-roll balance are mainly stored on your device. You can manage or clear them through App features, iOS Settings, or by uninstalling the App. Uninstalling does not automatically delete photos already written to the system photo library.
 
-You can turn off camera, photo, microphone, location or notification permission in iOS Settings. See Section 1.7 for notification choices and push-record retention and deletion. Information necessary for purchase validation may be processed as needed for purchase records and order verification. To exercise deletion, access, or other rights relating to that information, contact RevenueCat or email us, and we will help route or address the request. See Section 1.5 for analytics withdrawal and Section 1.6 for face-data and photo retention and deletion. To exercise a right or ask a question, email [hanr6969@gmail.com](mailto:hanr6969@gmail.com).
+You can turn off camera, photo, microphone, location or notification permission in iOS Settings. See Section 1.7 for notification choices and push-record retention and deletion, and Section 1.8 for support-code film gift record retention and deletion. Information necessary for purchase validation may be processed as needed for purchase records and order verification. To exercise deletion, access, or other rights relating to that information, contact RevenueCat or email us, and we will help route or address the request. See Section 1.5 for analytics withdrawal and Section 1.6 for face-data and photo retention and deletion. To exercise a right or ask a question, email [hanr6969@gmail.com](mailto:hanr6969@gmail.com).
 
 ## 5. Children
 
