@@ -325,26 +325,41 @@ for slug in ('terms', 'privacy'):
     write_text(DIST / f'{slug}.html', page)
 
 
-def event_photo_page(kind: str, markdown: str, locale: str = 'zh') -> str:
+def event_photo_page(kind: str, markdown: str, locale: str = 'zh', *, archived: bool = False) -> str:
     """Independent product pages: no homepage scripts, cookies, or external assets."""
     is_privacy = kind == 'privacy'
     english = locale == 'en'
-    product_home = '/event-photo/en/' if english else '/event-photo/'
+    home = '/event-photo/en/' if english else '/event-photo/'
+    edition = 'legacy/' if archived else ''
+    page = 'privacy/' if is_privacy else ''
+    product_home = home + edition
     privacy_route = product_home + 'privacy/'
     title = ('Privacy Policy' if is_privacy else 'Support & Help') if english else ('隐私政策' if is_privacy else '支持与帮助')
-    route = privacy_route if is_privacy else product_home
-    other_home = '/event-photo/' if english else '/event-photo/en/'
-    other_route = other_home + ('privacy/' if is_privacy else '')
+    route = product_home + page
     canonical = public_url(route)
-    zh_route = '/event-photo/privacy/' if is_privacy else '/event-photo/'
-    en_route = '/event-photo/en/privacy/' if is_privacy else '/event-photo/en/'
+    zh_route = '/event-photo/' + edition + page
+    en_route = '/event-photo/en/' + edition + page
+    other_route = zh_route if english else en_route
+    alternate_edition = home + ('' if archived else 'legacy/') + page
+    if archived:
+        title += ' (Archive)' if english else '（旧版）'
+        updated = 'October 16, 2026' if english else '2026 年 10 月 16 日'
+        switch_label = 'View the offline edition' if english else '查看离线版'
+        # Keep the original sources intact while linking old support to the matching policy.
+        markdown = markdown.replace(f']({home}privacy/)', f']({privacy_route})')
+    else:
+        updated = 'Updated December 26, 2026' if english else '2026 年 12 月 26 日更新'
+        switch_label = 'Earlier version (October 16, 2026)' if english else '旧版（2026 年 10 月 16 日）'
     zh_url = public_url(zh_route)
     en_url = public_url(en_route)
-    description = ('现场活动拍摄如何处理本地照片、系统权限、模板素材、免费首场资格和 Apple 购买。'
-                   if is_privacy else '现场活动拍摄的拍摄保存、免费首场、Pro 购买与恢复帮助，以及官方联系渠道。')
+    description = ('了解现场活动拍摄离线版如何在设备上处理照片、水印和活动信息，以及如何管理权限、分享与删除。'
+                   if is_privacy else '了解如何离线拍摄活动照片、添加水印、查找照片和重新保存到系统相册。')
     if english:
-        description = ('How 现场活动拍摄 handles local photos, permissions, template downloads, free-event allowance and Apple purchases.'
-                       if is_privacy else 'Camera, saving, free-event allowance, Pro purchase and restore help for 现场活动拍摄.')
+        description = ('How 现场活动拍摄 handles photos, watermarks, permissions, sharing and deletion in the offline version.'
+                       if is_privacy else 'Take event photos offline, add a watermark, find your shots and save them to Photos in 现场活动拍摄.')
+    if archived:
+        description = (f'{title} for the October 16, 2026 edition of 现场活动拍摄, including online templates and Apple purchases.'
+                       if english else f'现场活动拍摄 2026 年 10 月 16 日版{title}，适用于含联网模板及 Apple 购买的版本。')
     article = renderer.render(markdown)
     section_number = 0
     headings = []
@@ -358,21 +373,22 @@ def event_photo_page(kind: str, markdown: str, locale: str = 'zh') -> str:
 
     article = re.sub(r'<h2>(.*?)</h2>', anchor_heading, article)
     contents = ''.join(f'<li><a href="#{anchor}">{heading}</a></li>' for anchor, heading in headings)
-    lede = ('普通拍摄在设备上处理；联网素材、Apple 购买和管理员模板发布分别说明。'
-            if is_privacy else '活动前设好文字、Logo 和色调，现场直接拍出统一成片。拍摄、保存和购买的问题，从这里开始。')
+    lede = ('照片在设备上处理。你可以选择是否存入系统相册，以及把照片分享给谁。'
+            if is_privacy else '没信号也能拍。系统相册里找不到照片时，先到 App 的活动相册查看。')
     if english:
-        lede = ('Ordinary captures are processed on your device. Downloads, Apple purchases and authorized template publishing are explained separately.'
-                if is_privacy else 'Set your event text, logo and color style before shooting. Find help with capturing, saving and Pro here. The app interface is currently in Simplified Chinese.')
-    quick_start = '' if is_privacy else '''<section class="event-start" aria-labelledby="start-title">
-<div><span class="event-number">01—03</span><h2 id="start-title">从一场活动开始</h2></div>
-<ol><li><strong>创建活动</strong><span>选择活动场景，挑好模板。</span></li><li><strong>设好风格</strong><span>改文字、Logo 和滤镜强度。</span></li><li><strong>现场拍摄</strong><span>先拍出第一张，再继续记录。</span></li></ol>
-<p class="event-scenes">茶咖相聚 <span>·</span> 灵感工坊 <span>·</span> 生活市集 <span>·</span> 分享沙龙 <span>·</span> 户外同行</p>
+        lede = ('Photos are processed on your device. You choose whether to save them to Photos and who to share them with.'
+                if is_privacy else 'You can shoot offline. If a shot is missing from Photos, check the event album in the app first.')
+    if archived:
+        lede = ('This archive covers the earlier version with online templates and Apple purchases. The offline edition has separate information.'
+                if english else '此页保留含联网模板及 Apple 购买的版本说明。离线版请查看新版页面。')
+    quick_start = '' if is_privacy or archived else '''<section class="event-start" aria-labelledby="start-title">
+<div><span class="event-number">01—03</span><h2 id="start-title">拍下第一张活动照片</h2></div>
+<ol><li><strong>打开 App</strong><span>首次使用时允许访问相机。</span></li><li><strong>按下快门</strong><span>无需先建活动，直接拍照即可。</span></li><li><strong>查看成片</strong><span>点快门左侧的缩略图，打开本场相册。</span></li></ol>
 </section>'''
-    if english and not is_privacy:
+    if english and not is_privacy and not archived:
         quick_start = '''<section class="event-start" aria-labelledby="start-title">
-<div><span class="event-number">01—03</span><h2 id="start-title">Start with one event</h2></div>
-<ol><li><strong>Create an event</strong><span>Choose a scene and a template.</span></li><li><strong>Set your style</strong><span>Edit text, logo and filter intensity.</span></li><li><strong>Capture the event</strong><span>Save your first photo, then keep shooting.</span></li></ol>
-<p class="event-scenes">Tea &amp; coffee <span>·</span> Creative workshops <span>·</span> Lifestyle markets <span>·</span> Sharing salons <span>·</span> Outdoor gatherings</p>
+<div><span class="event-number">01—03</span><h2 id="start-title">Take your first photo</h2></div>
+<ol><li><strong>Open the app</strong><span>Allow camera access when prompted.</span></li><li><strong>Take a photo</strong><span>Tap the shutter. You can start shooting without naming an event.</span></li><li><strong>Find your shot</strong><span>Tap the thumbnail to the left of the shutter to open the event album.</span></li></ol>
 </section>'''
     support_label = 'Support' if english else '支持帮助'
     privacy_label = 'Privacy' if english else '隐私政策'
@@ -396,7 +412,7 @@ def event_photo_page(kind: str, markdown: str, locale: str = 'zh') -> str:
 </head><body class="event-page">
 <a class="event-skip" href="#main">{'Skip to content' if english else '跳到正文'}</a>
 <header class="event-header"><a class="event-brand" href="{product_home}"><span class="event-mark" aria-hidden="true"></span><span>现场活动拍摄</span></a><nav aria-label="{'Product information' if english else '产品信息'}"><a href="{product_home}"{' aria-current="page"' if not is_privacy else ''}>{support_label}</a><a href="{privacy_route}"{' aria-current="page"' if is_privacy else ''}>{privacy_label}</a><a href="{other_route}" lang="{other_lang}" hreflang="{other_lang}">{'中文' if english else 'English'}</a></nav></header>
-<main id="main" class="event-main"><section class="event-intro"><p class="event-kicker">{'PRIVACY' if is_privacy else 'SUPPORT'} / 现场活动拍摄</p><h1>{title}<span class="event-title-square" aria-hidden="true"></span></h1><p class="event-lede">{lede}</p><p class="event-updated">{'Updated: October 16, 2026' if english else '更新日期：2026 年 10 月 16 日'}</p></section>
+<main id="main" class="event-main"><section class="event-intro"><p class="event-kicker">{'PRIVACY' if is_privacy else 'SUPPORT'} / 现场活动拍摄</p><h1>{title}<span class="event-title-square" aria-hidden="true"></span></h1><p class="event-lede">{lede}</p><p class="event-updated">{updated} · <a href="{alternate_edition}">{switch_label}</a></p></section>
 {quick_start}
 <div class="event-reading"><aside class="event-toc"><h2>{'On this page' if english else '本页内容'}</h2><ol>{contents}</ol></aside><article class="event-content" aria-label="{title}">{article}</article></div>
 <section class="event-contact" aria-labelledby="contact-title"><div><p class="event-kicker">CONTACT</p><h2 id="contact-title">{contact_text}</h2><p>{contact_copy}</p></div><a href="mailto:hanr6969@gmail.com">hanr6969@gmail.com <span aria-hidden="true">↗</span></a></section>
@@ -408,9 +424,11 @@ def event_photo_page(kind: str, markdown: str, locale: str = 'zh') -> str:
 for locale, product_route in (('zh', 'event-photo'), ('en', 'event-photo/en')):
     for kind in ('support', 'privacy'):
         suffix = '.en' if locale == 'en' else ''
-        markdown = (ROOT / 'content' / f'event-photo-{kind}{suffix}.md').read_text(encoding='utf-8')
-        route = product_route + ('/privacy' if kind == 'privacy' else '')
-        write_route(route, event_photo_page(kind, markdown, locale))
+        for archived in (False, True):
+            prefix = 'event-photo-legacy' if archived else 'event-photo'
+            markdown = (ROOT / 'content' / f'{prefix}-{kind}{suffix}.md').read_text(encoding='utf-8')
+            route = product_route + ('/legacy' if archived else '') + ('/privacy' if kind == 'privacy' else '')
+            write_route(route, event_photo_page(kind, markdown, locale, archived=archived))
 
 write_text(DIST / 'robots.txt', 'User-agent: *\nAllow: /\n' + (f'Sitemap: {public_url("/sitemap.xml")}\n' if SITE_URL else ''))
 
@@ -421,6 +439,8 @@ if SITE_URL:
         (('/zh/privacy/', '/en/privacy/'), (('zh-CN', '/zh/privacy/'), ('en', '/en/privacy/'), ('x-default', '/zh/privacy/'))),
         (('/event-photo/', '/event-photo/en/'), (('zh-CN', '/event-photo/'), ('en', '/event-photo/en/'), ('x-default', '/event-photo/'))),
         (('/event-photo/privacy/', '/event-photo/en/privacy/'), (('zh-CN', '/event-photo/privacy/'), ('en', '/event-photo/en/privacy/'), ('x-default', '/event-photo/privacy/'))),
+        (('/event-photo/legacy/', '/event-photo/en/legacy/'), (('zh-CN', '/event-photo/legacy/'), ('en', '/event-photo/en/legacy/'), ('x-default', '/event-photo/legacy/'))),
+        (('/event-photo/legacy/privacy/', '/event-photo/en/legacy/privacy/'), (('zh-CN', '/event-photo/legacy/privacy/'), ('en', '/event-photo/en/legacy/privacy/'), ('x-default', '/event-photo/legacy/privacy/'))),
     )
     entries = []
     for routes, alternates in clusters:

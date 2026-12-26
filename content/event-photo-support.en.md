@@ -1,61 +1,41 @@
-## When is my free event used?
+## Can I take photos without a signal?
 
-Editing a draft or previewing templates does not use the allowance. **Your free event is used when its first photo is successfully saved inside the app.** There is no photo-count limit within that event; you can leave and restart the app to continue it.
+Yes. You can shoot offline without signing in, with no limit on the number of events. The app saves each finished photo locally first. If you allow it to add photos, it also saves a copy to Apple Photos.
 
-The allowance is one event in total, not one per month. After ending and archiving it, creating or duplicating another event requires Pro. Deleting an event does not return the allowance. Existing photos remain available to view and export.
+## What if a photo is missing from Apple Photos?
 
-## How do I adjust templates?
+**Keep the app installed.** Tap the event name at the top of the viewfinder, choose **全部相册** (All Albums) and open the event.
 
-Choose among the same five scenes when creating an event or browsing templates: tea and coffee gatherings, creative workshops, lifestyle markets, sharing salons, and outdoor gatherings. A recommended color style is already set. You can change the text, logo and filter intensity, or restore the recommended settings.
+If you denied access, tap **去设置允许添加照片** to allow the app to add photos in Settings. Return to the event album and use the batch save button to save the photos blocked by that permission. You don’t need to retake them.
 
-Basic templates and these edits are available for your first event. Guidance can be skipped, and help is available inside the app. **The app interface is currently in Simplified Chinese.**
+If a save was interrupted, check Apple Photos first to avoid a duplicate. If the photo is missing, open it in the app and tap **重试保存到系统相册** (Retry saving to Photos).
 
-## A photo is missing from Apple Photos. What should I do?
+## How do I keep events separate?
 
-Check the photo and its save status inside the app first, then check permission to add photos in iOS Settings. If saving to Apple Photos fails, the completed local photo stays inside the app so you can retry later.
+Tap the event name at the top of the viewfinder, choose **新建活动** (New Event), then tap **开始拍摄** (Start Shooting). Leave the name blank to use the current date and time. To rename the current event, tap its name, then tap the pencil icon.
 
-If the app says the system save status is uncertain, check Apple Photos before retrying to avoid duplicates. Do not immediately uninstall the app or clear its data. Export important local photos first.
+To resume an earlier event, open its album and tap **继续拍摄** (Continue Shooting).
 
-## How do I restore Pro?
+## How do I add or turn off a watermark?
 
-Use the App Store account that made the purchase, then tap **恢复购买** (Restore Purchases) in the membership page or settings. Stay connected while Apple verifies the purchase. You do not need to register an app account.
+New events start without a watermark. Tap **水印** (Watermark) and enter text, tap **使用活动名** (Use Event Name) or tap **添加 Logo** (Add Logo). Check the preview and tap **完成** (Done). If you expect to be offline, save the logo to your device in advance.
 
-Valid one-time, monthly and annual purchases can be restored, including existing purchases. If no valid purchase is found, check the account on your Apple receipt and any subscription expiry date.
+Clear the text or remove the logo and tap **完成** (Done). If both are present, you can tap **关闭全部水印** (Remove all watermarks). Changes only apply to photos you take afterward.
 
-## What is the difference between a one-time purchase and a subscription?
+## How do I change camera settings?
 
-A valid subscription and a one-time purchase unlock the same Pro features, including starting more events and reusing your event style. A one-time purchase does not renew automatically. Monthly and annual subscriptions renew for the selected period until cancelled.
+Tap the gear in the upper right of the viewfinder to change the aspect ratio or exposure compensation, or to turn the grid or haptic feedback on or off. Tap **完成** (Done) to return to the viewfinder.
 
-Available plans, price, currency and renewal terms appear in the app and on Apple's purchase confirmation. **Apple displays the actual local price.** Existing purchases retain their original purchase type. Future separate apps, cloud services or pay-per-use services are not included. Plans do not automatically credit or refund one another.
+## Will deleting a photo affect Apple Photos?
 
-## How do I cancel or request a refund?
+Removing only the in-app copy keeps any copy already saved to Apple Photos. If you choose to delete both copies, follow the prompts to grant access and confirm. With iCloud Photos enabled, deletions may sync to your other devices.
 
-Use **管理订阅** (Manage Subscriptions) in the app or [Apple subscription management](https://apps.apple.com/account/subscriptions) to cancel renewal. Apple's page shows the remaining validity period. Uninstalling the app does not cancel a subscription.
-
-Submit refund requests through [Apple's refund service](https://reportaproblem.apple.com/). Apple handles the decision.
-
-## What happens after expiry or a refund?
-
-You can still view and export existing photos and keep local templates. An event that already has its first photo saved can be finished without a paywall interrupting saving. Starting another Pro event requires a valid entitlement. Revoked and refunded purchases follow Apple's verified status.
-
-## Will deletion or reinstalling reset my free event?
-
-Deleting an event does not reset the allowance. Its record is separate from photos and stored in a local file and the device Keychain. Keychain records may remain after reinstalling, so **reinstallation does not guarantee another free event**.
-
-The local allowance is not guaranteed to sync across devices. Apple purchase restoration is separate. The app does not provide cloud photo backup; reinstalling cannot guarantee recovery of unexported local photos.
-
-## Can I shoot offline?
-
-Built-in and cached templates and assets remain usable. New downloads, product prices, purchases and restoration need a working connection and the relevant services. Pro access follows the entitlement already verified on the device; permanent offline access in every circumstance is not promised.
-
-## Are my photos uploaded? What does deletion remove?
-
-Ordinary photos, Live Photo clips, sound, text, logos and face processing remain on your device and are not automatically uploaded to the developer. Sharing, iCloud Photos and authorized administrator publishing have separate processing paths described in the [Privacy Policy](/event-photo/en/privacy/).
-
-When deleting a photo, choose whether to remove only the app copy or also its corresponding Apple Photos copy with the required permission. iCloud, Recently Deleted and copies shared to other services are managed separately. Uninstalling does not automatically delete those copies or cancel subscriptions.
+**Before deleting photos or uninstalling the app, make sure you’ve saved the photos you want to keep elsewhere.** Photos stored only in the app may be lost.
 
 ## How do I contact support?
 
-Email [hanr6969@gmail.com](mailto:hanr6969@gmail.com) with the app version and build, device model, iOS version, steps to reproduce and any error message. For payment issues, redact personal details from any order screenshot.
+For versions with online templates or Pro purchases, see [help for earlier versions](/event-photo/en/legacy/).
 
-Do not send passwords, verification codes, complete payment information or unrelated portraits and event photos. Share private photos only voluntarily when necessary for troubleshooting. You can use the same address for privacy access, correction and deletion requests.
+Email [hanr6969@gmail.com](mailto:hanr6969@gmail.com) with your device model, system version, app version, what you did and any error message. You don’t need to attach event photos. Please don’t send passwords or verification codes.
+
+See the [Privacy Policy](/event-photo/en/privacy/) for details about photo processing and sharing. You can also email us with privacy questions.
