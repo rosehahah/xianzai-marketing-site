@@ -122,6 +122,8 @@ jobs:
           for lang in '' 'zh/' 'en/'; do
             cp -R "dist/${lang}"{terms,privacy,terms.html,privacy.html} "cn-support/${lang}"
           done
+          # The legacy language homes now show the company. Link help clicks to the product FAQ.
+          find cn-support -name '*.html' -exec perl -pi -e 's|href="/zh/#faq"|href="https://xiannow.com/zh-hans/#faq"|g;' -e 's|href="/en/#faq"|href="https://xiannow.com/en/#faq"|g' {} +
           test ! -e cn-support/index.html
           test ! -e cn-support/zh/index.html
           test ! -e cn-support/en/index.html
@@ -217,12 +219,15 @@ jobs:
           check_redirect() {
             test "$(curl -sS --retry 3 -o /dev/null -w '%{http_code} %{redirect_url}' "$site$1")" = "301 $2"
           }
-          get "$site/" | grep -F '<link rel="canonical" href="https://xiannow.top/">' >/dev/null
           get "$site/robots.txt" | grep -F 'Sitemap: https://xiannow.top/sitemap.xml'
           get "$site/sitemap.xml" | grep -F '<loc>https://xiannow.top/company/huaikathon.html</loc>' >/dev/null
           check_redirect /company/ "$site/"
-          check_redirect /zh/ https://xiannow.com/zh-hans/
-          check_redirect /en/ https://xiannow.com/en/
+          for path in / /zh /en /zh/ /en/ /zh/index.html /en/index.html; do
+            code="$(curl -fsS --retry 3 -o "$RUNNER_TEMP/company.html" -w '%{http_code}' "$site$path")"
+            test "$code" = 200
+            grep -Fq '<link rel="canonical" href="https://xiannow.top/">' "$RUNNER_TEMP/company.html"
+            grep -Fq '苋在科技' "$RUNNER_TEMP/company.html"
+          done
           for path in zh/privacy/ en/privacy/ zh/terms/ en/terms/ event-photo/ event-photo/en/; do
             test "$(curl -fsS --retry 3 -o /dev/null -w '%{http_code}' "$site/$path")" = 200
           done
