@@ -112,6 +112,19 @@ jobs:
         env:
           SITE_BASE_PATH: ''
           SITE_URL: https://xiannow.top
+      - name: Package only legal and support files for xiannow.top
+        run: |
+          set -euo pipefail
+          mkdir -p cn-support/{assets,zh,en}
+          cp dist/{event-photo.css,site.css,favicon.png} cn-support/
+          cp dist/assets/app-icon.png cn-support/assets/
+          cp -R dist/event-photo cn-support/
+          for lang in '' 'zh/' 'en/'; do
+            cp -R "dist/${lang}"{terms,privacy,terms.html,privacy.html} "cn-support/${lang}"
+          done
+          test ! -e cn-support/index.html
+          test ! -e cn-support/zh/index.html
+          test ! -e cn-support/en/index.html
       - name: Confirm this commit is still main
         id: freshness
         run: |
@@ -133,12 +146,12 @@ jobs:
         with:
           name: xiannow-site-${{ github.sha }}
           path: |
-            dist
+            cn-support
             scripts/cn-mirror-exclude.txt
           if-no-files-found: error
           retention-days: 1
 
-  # Publish the complete bilingual site to the primary domain in Aliyun Shanghai.
+  # Only support pages are mirrored. The company owns / and its sitemap.
   # The production SSH key is only exposed here; dependency installation happens in build-cn.
   deploy-cn:
     if: github.ref == 'refs/heads/main' && needs.build-cn.outputs.current == 'true'
@@ -181,7 +194,7 @@ jobs:
             echo "::error::CN_DEPLOY_HOST, CN_DEPLOY_KEY and CN_DEPLOY_KNOWN_HOSTS are all required"
             exit 1
           fi
-      - name: Upload complete site to xiannow.top
+      - name: Upload support files to xiannow.top
         if: steps.freshness.outputs.current == 'true'
         env:
           DEPLOY_HOST: ${{ secrets.CN_DEPLOY_HOST }}
@@ -191,13 +204,25 @@ jobs:
           install -d -m 700 ~/.ssh
           printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/cn_deploy && chmod 600 ~/.ssh/cn_deploy
           printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
-          rsync -rlt --delay-updates --delete-delay --timeout=600 \
+          rsync -rlt --delay-updates --timeout=600 \
             --exclude-from=scripts/cn-mirror-exclude.txt \
             -e "ssh -i ~/.ssh/cn_deploy -o StrictHostKeyChecking=yes" \
-            dist/ "xiannow-deploy@$DEPLOY_HOST:/var/www/xiannow/"
-      - name: Verify public primary-domain files
+            cn-support/ "xiannow-deploy@$DEPLOY_HOST:/var/www/xiannow/"
+      - name: Verify company home, redirects and support
         if: steps.freshness.outputs.current == 'true'
         run: |
-          curl --fail --silent --show-error --retry 4 --retry-all-errors --retry-delay 5 https://xiannow.top/robots.txt | grep -F 'Sitemap: https://xiannow.top/sitemap.xml'
-          curl --fail --silent --show-error --retry 4 --retry-all-errors --retry-delay 5 https://xiannow.top/sitemap.xml | grep -F '<loc>https://xiannow.top/zh/</loc>'
-          curl --fail --silent --show-error --retry 4 --retry-all-errors --retry-delay 5 https://xiannow.top/en/ | grep -F '<html lang="en">'
+          set -euo pipefail
+          site=https://xiannow.top
+          get() { curl -fsS --retry 3 --retry-delay 3 "$1"; }
+          check_redirect() {
+            test "$(curl -sS --retry 3 -o /dev/null -w '%{http_code} %{redirect_url}' "$site$1")" = "301 $2"
+          }
+          get "$site/" | grep -F '<link rel="canonical" href="https://xiannow.top/">' >/dev/null
+          get "$site/robots.txt" | grep -F 'Sitemap: https://xiannow.top/sitemap.xml'
+          get "$site/sitemap.xml" | grep -F '<loc>https://xiannow.top/company/huaikathon.html</loc>' >/dev/null
+          check_redirect /company/ "$site/"
+          check_redirect /zh/ https://xiannow.com/zh-hans/
+          check_redirect /en/ https://xiannow.com/en/
+          for path in zh/privacy/ en/privacy/ zh/terms/ en/terms/ event-photo/ event-photo/en/; do
+            test "$(curl -fsS --retry 3 -o /dev/null -w '%{http_code}' "$site/$path")" = 200
+          done
